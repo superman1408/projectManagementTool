@@ -128,7 +128,7 @@ const MyTasks = () => {
         <div
           className="flex flex-col items-start md:flex-row md"
           itemScope
-          gap-2
+          gap-2="true"
         >
           <Button
             variant={"outline"}

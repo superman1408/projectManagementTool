@@ -23,6 +23,7 @@ import { toast } from 'sonner';
 import { any } from 'zod';
 import { format } from "date-fns";
 import { AlertCircle, Calendar, CheckCircle, Clock } from "lucide-react";
+import { ClientDate } from '@/components/client-date';
 
 
 
@@ -189,11 +190,13 @@ const TaskDetails = () => {
                 </div>
             </div>
 
+{/* -------------------------------This is mother container which contain both left and right card------------------------- */}
+            <div className="flex flex-col lg:flex-row lg:items-start gap-6 w-full">
 
-            <div className="flex flex-col lg:flex-row gap-6">
-                <div className="w-450 flex flex-col">
+{/* --------------------------------------This container contain the left CARD--------------------------------------------------                 */}
+                <div className="flex-1 flex flex-col">
 
-
+{/* ----------------------------------Left container------------------------------------------------------------------- */}
                     <div className="bg-card rounded-lg p-6 shadow-sm mb-6">
                         <div className="flex flex-col md:flex-row justify-between items-start mb-4">
 
@@ -256,20 +259,21 @@ const TaskDetails = () => {
                             <TaskDescription description={task.description || ""} taskId={task._id} />
                         </div>
 
-                        <div className='flex flex-col justify-between items-start p-2'>
+                        <div className='flex flex-row justify-between items-start p-2'>
                             {/* Start Date */}
                             <div className='mb-6'>
                                 <h3 className="text-sm text-green-400 font-medium mb-0">
                                     Start Date
                                 </h3>
-                                <td className="p-2 text-xs text-muted-foreground">
+                                <div className="p-2 text-xs text-muted-foreground">
                                     {task.startDate && (
-                                    <div className="flex items-center">
-                                        <Calendar className="size-3 mr-1" />
-                                        {format(new Date(task.startDate), "MMM d, yyyy")}
-                                    </div>
+                                        <div className="flex items-center">
+                                            <Calendar className="size-3 mr-1" />
+                                            {/* {format(new Date(task.startDate), "MMM d, yyyy")} */}
+                                            <ClientDate value={task.startDate} type='absolute' />
+                                        </div>
                                     )}
-                                </td>
+                                </div>
                             </div>
                             
 
@@ -278,14 +282,15 @@ const TaskDetails = () => {
                                 <h3 className="text-sm text-red-400 font-medium mb-0">
                                     Due Date
                                 </h3>
-                            <td className="p-2 text-xs text-muted-foreground">
+                            <div className="p-2 text-xs text-muted-foreground">
                                     {task.dueDate && (
                                             <div className="flex items-center">
                                                 <Calendar className="size-3 mr-1" />
-                                                {format(new Date(task.dueDate), "MMM d, yyyy")}
+                                            {/* {format(new Date(task.dueDate), "MMM d, yyyy")} */}
+                                            <ClientDate value={task.dueDate} type="absolute" />
                                             </div>
                                         )}
-                                </td> 
+                                </div> 
                             </div>
                         </div>
 
@@ -310,7 +315,7 @@ const TaskDetails = () => {
 
 
                 {/* right side activities display */}
-                    <div className="w-full">
+                    <div className="w-full lg:w-[350px]">
                         <Watchers watchers={task.watchers || []} />
 
                         <TaskActivity resourceId={task._id} />

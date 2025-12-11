@@ -246,7 +246,7 @@ export const SCurve = ({ project }: ChartProps) => {
 
   // cumulative growth = last planned value
   const cumulativeGrowth = chartData[chartData.length - 1].planned.toFixed(2);
-  console.log(cumulativeGrowth);
+  // console.log(cumulativeGrowth);
 
   // Calculate average planned growth per month
   const first = chartData[0].planned; // typically near 0
@@ -343,7 +343,7 @@ export const SCurve = ({ project }: ChartProps) => {
   </CardHeader>
 
   <CardContent className="py-1">
-    <ChartContainer config={chartConfig} className="h-[140px]">
+    <ChartContainer config={chartConfig} className="h-[180px]">
       <LineChart data={chartData} margin={{ left: 12, right: 12 }}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="month" tick={{ fontSize: 10 }} />

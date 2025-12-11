@@ -13,7 +13,7 @@ export const BackButton = () => {
             onClick={() => navigate(-1)}
             className="p-4 mr-4"
         >
-            <ArrowLeft size="xs"/> Back
+            <ArrowLeft size={20}/> Back
         </Button>
     );
 };

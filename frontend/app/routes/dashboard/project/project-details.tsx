@@ -41,6 +41,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { ClientDate } from "@/components/client-date";
 
 
 export function meta({}: Route.MetaArgs) {
@@ -263,8 +264,14 @@ const ProjectDetails = () => {
                                 }>
                                     {s.status}
                             </TableCell>
-                            <TableCell className="font-medium">{s.startDate ? format(new Date(s.startDate), "dd/MM/yyyy") : "--"}</TableCell>
-                            <TableCell className="font-medium">{s.dueDate ? format(new Date(s.dueDate), "dd/MM/yyyy") : "--"}</TableCell>
+                            <TableCell className="font-medium">
+                                <ClientDate value={s.startDate} type="absolute"/>
+                            </TableCell>
+                            <TableCell className="font-medium">
+                                <ClientDate value={s.dueDate} type="absolute" />
+                            </TableCell>
+                            {/* <TableCell className="font-medium">{s.startDate ? format(new Date(s.startDate), "dd/MM/yyyy") : "--"}</TableCell> */}
+                            {/* <TableCell className="font-medium">{s.dueDate ? format(new Date(s.dueDate), "dd/MM/yyyy") : "--"}</TableCell> */}
                             <TableCell className="font-medium">
                                 {
                                     s.assignees && s.assignees.length > 0 && (
