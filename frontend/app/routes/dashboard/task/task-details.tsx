@@ -191,7 +191,7 @@ const TaskDetails = () => {
 
 
             <div className="flex flex-col lg:flex-row gap-6">
-                <div className="lg:col-span-2">
+                <div className="w-450 flex flex-col">
 
 
                     <div className="bg-card rounded-lg p-6 shadow-sm mb-6">
@@ -256,10 +256,10 @@ const TaskDetails = () => {
                             <TaskDescription description={task.description || ""} taskId={task._id} />
                         </div>
 
-                        <div className='flex flex-row justify-between items-start p-2'>
+                        <div className='flex flex-col justify-between items-start p-2'>
                             {/* Start Date */}
                             <div className='mb-6'>
-                                <h3 className="text-sm font-medium text-muted-foreground mb-0">
+                                <h3 className="text-sm text-green-400 font-medium mb-0">
                                     Start Date
                                 </h3>
                                 <td className="p-2 text-xs text-muted-foreground">
@@ -275,7 +275,7 @@ const TaskDetails = () => {
 
                             {/* Due Date */}
                             <div className='mb-6'>
-                                <h3 className="text-sm font-medium text-muted-foreground mb-0">
+                                <h3 className="text-sm text-red-400 font-medium mb-0">
                                     Due Date
                                 </h3>
                             <td className="p-2 text-xs text-muted-foreground">
