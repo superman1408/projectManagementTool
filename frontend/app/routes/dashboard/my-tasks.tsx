@@ -35,6 +35,34 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
+
+const TaskNavigation = ({
+  task,
+  children,
+  className,
+}: {
+  task: Task;
+  children: React.ReactNode;
+  className?: string;
+}) => {
+  const project = task.project;
+
+  const path =
+    project?.workspace && project?._id
+      ? `/workspaces/${project.workspace}/projects/${project._id}/tasks/${task._id}`
+      : null;
+
+  if (!path) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <Link to={path} className={className}>
+      {children}
+    </Link>
+  );
+};
+
 const MyTasks = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -210,13 +238,18 @@ const MyTasks = () => {
                         </div>
 
                         <div>
-                          <Link
-                            to={`/workspaces/${task.project.workspace}/projects/${task.project._id}/tasks/${task._id}`}
+
+                          <TaskNavigation
+                            task={task}
                             className="font-medium hover:text-primary hover:underline transition-colors flex items-center"
                           >
+                          {/* <Link
+                            to={`/workspaces/${task.project.workspace}/projects/${task.project._id}/tasks/${task._id}`}
+                            className="font-medium hover:text-primary hover:underline transition-colors flex items-center"
+                          > */}
                             {task.title}
                             <ArrowUpRight className="size-4 ml-1" />
-                          </Link>
+                          </TaskNavigation>
                           <div className="flex items-center space-x-2 mt-1">
                             <Badge
                               variant={
@@ -253,7 +286,7 @@ const MyTasks = () => {
                         <div>
                           Project:{" "}
                           <span className="font-medium">
-                            {task.project.title}
+                            {task.project?.title ?? "Project unavailable"}
                           </span>
                         </div>
 
@@ -290,10 +323,11 @@ const MyTasks = () => {
                     key={task._id}
                     className="hover:shadow-md transition-shadow"
                   >
-                    <Link
+                    <TaskNavigation task={task} className="block">
+                    {/* <Link
                       to={`/workspaces/${task.project.workspace}/projects/${task.project._id}/tasks/${task._id}`}
                       className="block"
-                    >
+                    > */}
                       <h3 className="font-medium">{task.title}</h3>
                       <p className="text-sm text-muted-foreground line-clamp-3">
                         {task.description || "No description "}
@@ -316,7 +350,8 @@ const MyTasks = () => {
                           </span>
                         )}
                       </div>
-                    </Link>
+                      {/* </Link> */}
+                    </TaskNavigation>
                   </Card>
                 ))}
 
@@ -342,10 +377,11 @@ const MyTasks = () => {
                     key={task._id}
                     className="hover:shadow-md transition-shadow"
                   >
-                    <Link
+                    <TaskNavigation task={task} className="block">
+                    {/* <Link
                       to={`/workspaces/${task.project.workspace}/projects/${task.project._id}/tasks/${task._id}`}
                       className="block"
-                    >
+                    > */}
                       <h3 className="font-medium">{task.title}</h3>
                       <p className="text-sm text-muted-foreground line-clamp-3">
                         {task.description || "No description "}
@@ -368,7 +404,8 @@ const MyTasks = () => {
                           </span>
                         )}
                       </div>
-                    </Link>
+                      {/* </Link> */}
+                    </TaskNavigation>
                   </Card>
                 ))}
 
@@ -394,10 +431,11 @@ const MyTasks = () => {
                     key={task._id}
                     className="hover:shadow-md transition-shadow"
                   >
-                    <Link
+                    <TaskNavigation task={task} className="block">
+                    {/* <Link
                       to={`/workspaces/${task.project.workspace}/projects/${task.project._id}/tasks/${task._id}`}
                       className="block"
-                    >
+                    > */}
                       <h3 className="font-medium">{task.title}</h3>
                       <p className="text-sm text-muted-foreground line-clamp-3">
                         {task.description || "No description "}
@@ -420,7 +458,8 @@ const MyTasks = () => {
                           </span>
                         )}
                       </div>
-                    </Link>
+                    {/* </Link> */}
+                    </TaskNavigation>
                   </Card>
                 ))}
 
@@ -439,3 +478,4 @@ const MyTasks = () => {
 };
 
 export default MyTasks;
+

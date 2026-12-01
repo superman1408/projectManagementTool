@@ -17,14 +17,53 @@ const Homepage = () => {
   return (
     <div className="relative w-full h-screen flex flex-col bg-gradient-to-br from-blue-100 via-indigo-400 to-purple-800 text-white">
       {/* Header */}
-      <header className="absolute top-0 left-0 w-full flex items-center justify-between px-6 py-4">
+      {/* <header className="absolute top-0 left-0 w-full flex items-center justify-between px-6 py-4">
         <div className="flex items-center gap-3">
           <img src="/logoT.png" alt="Ashkam Energy Logo" className="w-35 h-12" />
           <span className="text-sm font-bold text-blue-950">
-            Ashkam Energy Pvt Ltd
+            Enterprise Project Management Suite
           </span>
         </div>
+      </header> */}
+
+
+      <header className="absolute top-0 left-0 z-50 w-full border-b border-slate-200/70 bg-white/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+          {/* Brand Section */}
+          <div className="flex items-center gap-4">
+
+            <img
+              src="/logoT.png"
+              alt="Ashkam Energy Logo"
+              className="h-11 w-auto object-contain"
+            />
+
+            <div className="hidden h-10 w-px bg-slate-200 sm:block" />
+
+            <div className="flex flex-col">
+              <h1 className="text-lg font-bold tracking-tight text-slate-900">
+                Enterprise Project
+                <span className="text-blue-700"> Management Suite</span>
+              </h1>
+
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                A PRODUCT BY ASHKAM ENERGY PVT. LTD.
+              </span>
+            </div>
+
+          </div>
+
+          {/* Right Section */}
+          <div className="hidden items-center gap-3 sm:flex">
+            <span className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-700">
+              PMT SaaS
+            </span>
+          </div>
+
+        </div>
       </header>
+
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col items-center justify-center text-center px-4">
